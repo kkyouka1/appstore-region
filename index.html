@@ -105,6 +105,7 @@
       padding: calc(16px + env(safe-area-inset-top)) 16px calc(48px + env(safe-area-inset-bottom));
     }
 
+    /* Top Header */
     .topbar {
       display: flex;
       align-items: flex-start;
@@ -149,6 +150,91 @@
       background: var(--surface-hover);
     }
 
+    /* Store Profile Card (iOS Settings Apple ID card style) */
+    .store-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-group);
+      box-shadow: var(--shadow-card);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      text-decoration: none;
+      color: var(--text);
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .store-card:hover {
+      background: var(--surface-hover);
+      border-color: var(--separator);
+    }
+
+    .store-card:active {
+      background: var(--surface-active);
+    }
+
+    .store-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .store-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .store-info {
+      min-width: 0;
+    }
+
+    .store-title {
+      font-size: 15.5px;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    .store-sub {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .store-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--blue);
+      background: var(--blue-soft);
+      padding: 6px 11px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 480px) {
+      .store-sub {
+        white-space: normal;
+      }
+    }
+
+    /* iOS Segmented Control (Mobile / Tablet only) */
     .segmented {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -177,6 +263,7 @@
       box-shadow: var(--shadow-knob);
     }
 
+    /* Layout Grid */
     .layout {
       display: block;
     }
@@ -228,6 +315,7 @@
       }
     }
 
+    /* iOS Section Headers & Footers */
     .section {
       margin-bottom: 24px;
     }
@@ -251,6 +339,7 @@
       line-height: 1.4;
     }
 
+    /* iOS Inset Grouped Card */
     .group {
       background: var(--surface);
       border-radius: var(--radius-group);
@@ -259,6 +348,7 @@
       overflow: hidden;
     }
 
+    /* Controls inside group */
     .control-row {
       display: flex;
       align-items: center;
@@ -350,6 +440,7 @@
       background: var(--surface-active);
     }
 
+    /* Address Data Rows */
     .field-row {
       position: relative;
       display: flex;
@@ -419,6 +510,7 @@
       flex-shrink: 0;
     }
 
+    /* iOS Switch Checklist */
     .switch-row {
       position: relative;
       display: flex;
@@ -484,6 +576,7 @@
       transform: translateX(18px);
     }
 
+    /* Guide Steps */
     .step-row {
       position: relative;
       display: flex;
@@ -518,6 +611,7 @@
       color: var(--text);
     }
 
+    /* FAQ Accordion */
     .faq-item {
       position: relative;
     }
@@ -579,12 +673,34 @@
       </button>
     </header>
 
+    <a class="store-card" href="https://funpay.com/users/330391/" target="_blank" rel="noopener noreferrer">
+      <div class="store-left">
+        <div class="store-avatar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+        </div>
+        <div class="store-info">
+          <div class="store-title">Danyae777 · Профиль на FunPay</div>
+          <div class="store-sub">Все наши предложения, аккаунты и связь по заказу</div>
+        </div>
+      </div>
+      <span class="store-cta">
+        FunPay
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 17 17 7"/><path d="M7 7h10v10"/>
+        </svg>
+      </span>
+    </a>
+
+    <!-- Мобильный переключатель (скрывается на широких экранах ПК) -->
     <div class="segmented" role="tablist">
       <button class="seg-btn active" id="segGen" onclick="setMobileTab('gen')">Платёжные данные</button>
       <button class="seg-btn" id="segGuide" onclick="setMobileTab('guide')">Инструкция и вопросы</button>
     </div>
 
     <div class="layout">
+      <!-- ЛЕВАЯ КОЛОНКА: ГЕНЕРАТОР + ПРОВЕРКА ПЕРЕД СМЕНОЙ -->
       <main class="col-main" id="colGen">
         <div class="sticky-wrap">
           <section class="section">
@@ -636,6 +752,7 @@
         </div>
       </main>
 
+      <!-- ПРАВАЯ КОЛОНКА: ЧЕК-ЛИСТ, ПОШАГОВАЯ ИНСТРУКЦИЯ И ВОПРОСЫ -->
       <aside class="col-side" id="colGuide">
         <section class="section">
           <div class="section-header">
