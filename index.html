@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Регион App Store" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230071e3'/><path d='M50 24a26 26 0 100 52 26 26 0 000-52zm0 7a19 19 0 0113.2 5.3H36.8A19 19 0 0150 31zm-17.6 11h35.2a19.1 19.1 0 010 16H32.4a19.1 19.1 0 010-16zm17.6 27a19 19 0 01-13.2-5.3h26.4A19 19 0 0150 69z' fill='%23fff'/></svg>" />
+  <title>Смена региона App Store — платёжные данные и инструкция</title>
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --surface-hover: #f9f9fb;
+      --surface-active: #efeff4;
+      --control-bg: rgba(118, 118, 128, 0.12);
+      --control-knob: #ffffff;
+      --text: #1d1d1f;
+      --text-secondary: #6e6e73;
+      --text-tertiary: #8e8e93;
+      --separator: rgba(60, 60, 67, 0.14);
+      --border: rgba(60, 60, 67, 0.1);
+      --blue: #0071e3;
+      --blue-soft: rgba(0, 113, 227, 0.1);
+      --green: #34c759;
+      --green-soft: rgba(52, 199, 89, 0.12);
+      --shadow-knob: 0 2px 6px rgba(0, 0, 0, 0.12), 0 1px 1px rgba(0, 0, 0, 0.06);
+      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.03);
+      --radius-group: 12px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #000000;
+        --surface: #1c1c1e;
+        --surface-hover: #242426;
+        --surface-active: #2c2c2e;
+        --control-bg: rgba(118, 118, 128, 0.24);
+        --control-knob: #636366;
+        --text: #f5f5f7;
+        --text-secondary: #98989d;
+        --text-tertiary: #636366;
+        --separator: rgba(84, 84, 88, 0.45);
+        --border: rgba(84, 84, 88, 0.32);
+        --blue: #0a84ff;
+        --blue-soft: rgba(10, 132, 255, 0.16);
+        --green: #30d158;
+        --green-soft: rgba(48, 209, 88, 0.16);
+        --shadow-card: none;
+      }
+      @media (min-width: 920px) {
+        :root:not([data-theme="light"]) {
+          --bg: #111113;
+        }
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #000000;
+      --surface: #1c1c1e;
+      --surface-hover: #242426;
+      --surface-active: #2c2c2e;
+      --control-bg: rgba(118, 118, 128, 0.24);
+      --control-knob: #636366;
+      --text: #f5f5f7;
+      --text-secondary: #98989d;
+      --text-tertiary: #636366;
+      --separator: rgba(84, 84, 88, 0.45);
+      --border: rgba(84, 84, 88, 0.32);
+      --blue: #0a84ff;
+      --blue-soft: rgba(10, 132, 255, 0.16);
+      --green: #30d158;
+      --green-soft: rgba(48, 209, 88, 0.16);
+      --shadow-card: none;
+    }
+
+    @media (min-width: 920px) {
+      :root[data-theme="dark"] {
+        --bg: #111113;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: calc(16px + env(safe-area-inset-top)) 16px calc(48px + env(safe-area-inset-bottom));
+    }
+
+    .topbar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+      padding: 4px 2px 0;
+    }
+
+    .topbar h1 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .topbar p {
+      margin: 5px 0 0;
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    .theme-btn {
+      background: var(--surface);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-card);
+      transition: color 0.15s, background 0.15s;
+    }
+
+    .theme-btn:hover {
+      color: var(--text);
+      background: var(--surface-hover);
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--control-bg);
+      padding: 3px;
+      border-radius: 9px;
+      margin-bottom: 20px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 7px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .seg-btn.active {
+      background: var(--control-knob);
+      font-weight: 600;
+      box-shadow: var(--shadow-knob);
+    }
+
+    .layout {
+      display: block;
+    }
+
+    .col-side {
+      display: none;
+    }
+
+    .col-main.hidden-mobile {
+      display: none;
+    }
+
+    .col-side.active-mobile {
+      display: block;
+    }
+
+    @media (min-width: 920px) {
+      .page {
+        padding-top: 32px;
+        padding-left: 28px;
+        padding-right: 28px;
+      }
+
+      .topbar {
+        margin-bottom: 26px;
+        align-items: center;
+      }
+
+      .segmented {
+        display: none;
+      }
+
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+        gap: 28px;
+        align-items: start;
+      }
+
+      .col-main,
+      .col-main.hidden-mobile,
+      .col-side {
+        display: block;
+      }
+
+      .sticky-wrap {
+        position: sticky;
+        top: 24px;
+      }
+    }
+
+    .section {
+      margin-bottom: 24px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px 7px;
+      font-size: 12.5px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-secondary);
+    }
+
+    .section-footer {
+      padding: 7px 14px 0;
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    .group {
+      background: var(--surface);
+      border-radius: var(--radius-group);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .control-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 16px;
+      min-height: 48px;
+      position: relative;
+    }
+
+    .control-row + .control-row::before,
+    .field-row + .field-row::before,
+    .switch-row + .switch-row::before,
+    .step-row + .step-row::before,
+    .faq-item + .faq-item::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 16px;
+      right: 0;
+      height: 1px;
+      background: var(--separator);
+      transform: scaleY(0.5);
+      transform-origin: top;
+    }
+
+    .control-label {
+      font-size: 15.5px;
+      font-weight: 400;
+      flex-shrink: 0;
+    }
+
+    .select-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      min-width: 0;
+      flex: 1;
+      justify-content: flex-end;
+    }
+
+    select {
+      appearance: none;
+      -webkit-appearance: none;
+      background: transparent;
+      border: none;
+      color: var(--blue);
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 500;
+      text-align: right;
+      text-align-last: right;
+      padding: 4px 20px 4px 8px;
+      cursor: pointer;
+      outline: none;
+      max-width: 100%;
+    }
+
+    .select-chevron {
+      position: absolute;
+      right: 0;
+      pointer-events: none;
+      color: var(--text-tertiary);
+    }
+
+    .refresh-btn {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--blue);
+      font-family: inherit;
+      font-size: 15.5px;
+      font-weight: 500;
+      padding: 12px 16px;
+      min-height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+
+    .refresh-btn:hover {
+      background: var(--surface-hover);
+    }
+
+    .refresh-btn:active {
+      background: var(--surface-active);
+    }
+
+    .field-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 16px;
+      min-height: 52px;
+      transition: background 0.12s;
+    }
+
+    .field-row.copyable {
+      cursor: pointer;
+    }
+
+    .field-row.copyable:hover {
+      background: var(--surface-hover);
+    }
+
+    .field-row.copyable:active {
+      background: var(--surface-active);
+    }
+
+    .field-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .field-title {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-bottom: 1px;
+    }
+
+    .field-val {
+      font-size: 15.5px;
+      font-weight: 500;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      word-break: break-word;
+    }
+
+    .copy-action {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--blue);
+      background: var(--blue-soft);
+      border: none;
+      border-radius: 7px;
+      padding: 5px 10px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .field-row.copied .copy-action {
+      color: var(--green);
+      background: var(--green-soft);
+    }
+
+    .picker-tag {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      background: var(--control-bg);
+      padding: 4px 9px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .switch-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 16px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .switch-text {
+      font-size: 14.5px;
+      line-height: 1.4;
+    }
+
+    .switch-text span {
+      display: block;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .ios-switch {
+      position: relative;
+      width: 46px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    .ios-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background-color: var(--control-bg);
+      border-radius: 28px;
+      transition: 0.2s;
+    }
+
+    .slider::before {
+      position: absolute;
+      content: "";
+      height: 24px;
+      width: 24px;
+      left: 2px;
+      bottom: 2px;
+      background-color: #ffffff;
+      border-radius: 50%;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+      transition: 0.2s;
+    }
+
+    .ios-switch input:checked + .slider {
+      background-color: var(--green);
+    }
+
+    .ios-switch input:checked + .slider::before {
+      transform: translateX(18px);
+    }
+
+    .step-row {
+      position: relative;
+      display: flex;
+      gap: 12px;
+      padding: 13px 16px;
+    }
+
+    .step-index {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      width: 20px;
+      flex-shrink: 0;
+      padding-top: 1px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .step-content {
+      font-size: 14.5px;
+      line-height: 1.48;
+    }
+
+    .step-content .sub {
+      display: block;
+      color: var(--text-secondary);
+      font-size: 13px;
+      margin-top: 3px;
+    }
+
+    .path {
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .faq-item {
+      position: relative;
+    }
+
+    .faq-item summary {
+      list-style: none;
+      padding: 13px 16px;
+      font-size: 14.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-chevron {
+      color: var(--text-tertiary);
+      transition: transform 0.18s;
+      flex-shrink: 0;
+    }
+
+    .faq-item[open] .faq-chevron {
+      transform: rotate(90deg);
+    }
+
+    .faq-body {
+      padding: 0 16px 14px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .faq-body ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+
+    .faq-body li + li {
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div>
+        <h1>Регион App Store</h1>
+        <p>Платёжные адреса в формате Apple ID и памятка по смене страны</p>
+      </div>
+      <button class="theme-btn" id="themeToggle" onclick="toggleTheme()" title="Переключить тему" aria-label="Переключить тему">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <div class="segmented" role="tablist">
+      <button class="seg-btn active" id="segGen" onclick="setMobileTab('gen')">Платёжные данные</button>
+      <button class="seg-btn" id="segGuide" onclick="setMobileTab('guide')">Инструкция и вопросы</button>
+    </div>
+
+    <div class="layout">
+      <main class="col-main" id="colGen">
+        <div class="sticky-wrap">
+          <section class="section">
+            <div class="section-header">
+              <span>Выбор региона</span>
+            </div>
+            <div class="group">
+              <div class="control-row">
+                <span class="control-label">Страна</span>
+                <div class="select-wrap">
+                  <select id="countrySelect" onchange="generateData()">
+                    <option value="us">🇺🇸 США (без налога 0%)</option>
+                    <option value="by">🇧🇾 Беларусь</option>
+                    <option value="kz">🇰🇿 Казахстан</option>
+                    <option value="tr">🇹🇷 Турция</option>
+                    <option value="in">🇮🇳 Индия</option>
+                    <option value="ua">🇺🇦 Украина</option>
+                    <option value="ng">🇳🇬 Нигерия</option>
+                    <option value="ar">🇦🇷 Аргентина</option>
+                    <option value="gb">🇬🇧 Великобритания</option>
+                    <option value="de">🇩🇪 Германия</option>
+                    <option value="pl">🇵🇱 Польша</option>
+                    <option value="ae">🇦🇪 ОАЭ</option>
+                  </select>
+                  <svg class="select-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="control-row" style="padding: 0;">
+                <button class="refresh-btn" onclick="generateData()">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/>
+                  </svg>
+                  Сгенерировать другой адрес
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <section class="section">
+            <div class="section-header">
+              <span>Данные для формы Billing Address</span>
+              <span style="text-transform: none; letter-spacing: 0;">Нажмите на строку для копирования</span>
+            </div>
+            <div class="group" id="fieldsContainer"></div>
+            <div class="section-footer" id="countryNote"></div>
+          </section>
+        </div>
+      </main>
+
+      <aside class="col-side" id="colGuide">
+        <section class="section">
+          <div class="section-header">
+            <span>Проверьте перед началом</span>
+          </div>
+          <div class="group">
+            <label class="switch-row">
+              <div class="switch-text">
+                Баланс счёта Apple равен 0
+                <span>Даже остаток в пару рублей не даст сменить страну</span>
+              </div>
+              <div class="ios-switch">
+                <input type="checkbox" />
+                <span class="slider"></span>
+              </div>
+            </label>
+            <label class="switch-row">
+              <div class="switch-text">
+                Нет активных подписок
+                <span>Настройки → Ваше имя → Подписки (срок должен полностью истечь)</span>
+              </div>
+              <div class="ios-switch">
+                <input type="checkbox" />
+                <span class="slider"></span>
+              </div>
+            </label>
+            <label class="switch-row">
+              <div class="switch-text">
+                Выключен «Семейный доступ»
+                <span>Если состоите в семье — на время смены нужно выйти</span>
+              </div>
+              <div class="ios-switch">
+                <input type="checkbox" />
+                <span class="slider"></span>
+              </div>
+            </label>
+            <label class="switch-row">
+              <div class="switch-text">
+                Нет неоплаченных счетов и предзаказов
+                <span>Все предыдущие списания в истории покупок закрыты</span>
+              </div>
+              <div class="ios-switch">
+                <input type="checkbox" />
+                <span class="slider"></span>
+              </div>
+            </label>
+          </div>
+          <div class="section-footer">
+            Регион меняется для единого Аккаунта Apple (Apple ID). Фото, контакты и данные в iCloud остаются на месте.
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <span>Пошаговая инструкция</span>
+          </div>
+          <div class="group">
+            <div class="step-row">
+              <div class="step-index">1</div>
+              <div class="step-content">
+                Откройте <span class="path">App Store</span> и нажмите на иконку профиля в правом верхнем углу.
+                <span class="sub">Либо через системное меню: Настройки → Ваше имя → Контент и покупки → Просмотреть.</span>
+              </div>
+            </div>
+            <div class="step-row">
+              <div class="step-index">2</div>
+              <div class="step-content">
+                Нажмите на ваше имя и почту вверху экрана и подтвердите вход через Face ID, Touch ID или пароль.
+              </div>
+            </div>
+            <div class="step-row">
+              <div class="step-index">3</div>
+              <div class="step-content">
+                Перейдите в <span class="path">Страна/регион</span> (Country/Region) → <span class="path">Изменить страну или регион</span>.
+              </div>
+            </div>
+            <div class="step-row">
+              <div class="step-index">4</div>
+              <div class="step-content">
+                Выберите нужную страну из списка и дважды нажмите <span class="path">Принять</span> (Agree) для принятия условий.
+              </div>
+            </div>
+            <div class="step-row">
+              <div class="step-index">5</div>
+              <div class="step-content">
+                В разделе «Способ оплаты» выберите <span class="path">Нет</span> (None). Банковскую карту указывать не требуется.
+              </div>
+            </div>
+            <div class="step-row">
+              <div class="step-index">6</div>
+              <div class="step-content">
+                Скопируйте адрес, индекс и телефон из генератора на этой странице и нажмите <span class="path">Далее</span> справа сверху.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <span>Частые вопросы</span>
+          </div>
+          <div class="group">
+            <details class="faq-item">
+              <summary>
+                <span>В способах оплаты нет пункта «Нет» (None)</span>
+                <svg class="faq-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+              </summary>
+              <div class="faq-body">
+                Пункт «Нет» скрывается, если на аккаунте ещё действует подписка (даже отменённая, но не истёкшая по дате), включён Семейный доступ или есть долг по старым покупкам. Если ждать окончания подписки неудобно — создайте отдельный Apple ID по способу ниже.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span>Как обнулить мелкий остаток на балансе Apple ID</span>
+                <svg class="faq-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+              </summary>
+              <div class="faq-body">
+                Откройте приложение «Поддержка» (Apple Support) или сайт support.apple.com и напишите в чат оператору с просьбой списать остаток со счёта для смены страны — баланс обнуляют за несколько минут.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span>Запасной вариант: второй аккаунт только для App Store</span>
+                <svg class="faq-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+              </summary>
+              <div class="faq-body">
+                Можно не трогать основной аккаунт с подписками и iCloud:
+                <ul>
+                  <li>Зарегистрируйте новый аккаунт на сайте <strong>account.apple.com</strong>, сразу указав нужную страну.</li>
+                  <li>В приложении <strong>App Store</strong> откройте профиль → пролистайте вниз → нажмите «Выйти».</li>
+                  <li>Войдите в новый аккаунт только внутри App Store (из основного iCloud в Настройках телефона выходить не нужно).</li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span>Поле телефона подсвечивается красным</span>
+                <svg class="faq-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+              </summary>
+              <div class="faq-body">
+                Форма Apple принимает только цифры без знака «+», скобок и дефисов. Используйте отдельные строки «Код телефона» и «Номер телефона» из генератора, а область/штат выбирайте из списка самой iOS.
+              </div>
+            </details>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const COUNTRIES = {
+      us: {
+        houseAfter: false,
+        note: "Для США подобраны штаты с налогом 0% (Oregon, Delaware, Alaska, Montana, New Hampshire), чтобы к покупкам не добавлялся налог штата. В поле Phone укажите 3 цифры кода слева и 7 цифр номера справа.",
+        presets: [
+          { street: "NW Flanders St", city: "Portland", state: "OR — Oregon", zip: "97209", area: "503" },
+          { street: "N Market St", city: "Wilmington", state: "DE — Delaware", zip: "19801", area: "302" },
+          { street: "W 5th Ave", city: "Anchorage", state: "AK — Alaska", zip: "99501", area: "907" },
+          { street: "E Main St", city: "Bozeman", state: "MT — Montana", zip: "59715", area: "406" },
+          { street: "Elm St", city: "Manchester", state: "NH — New Hampshire", zip: "03101", area: "603" }
+        ],
+        localDigits: (r) => `${r(200, 999)}${r(1000, 9999)}`
+      },
+      by: {
+        houseAfter: true,
+        note: "Беларусь: индекс состоит из 6 цифр. Если поле телефона разделено на два окна — вставьте код оператора (29/33/44) в левое и 7 цифр в правое; если окно одно — используйте слитный номер.",
+        presets: [
+          { street: "Nezavisimosti Ave", city: "Minsk", state: "Minsk", zip: "220030", area: "29", dial: "375" },
+          { street: "Pobediteley Ave", city: "Minsk", state: "Minsk", zip: "220004", area: "44", dial: "375" },
+          { street: "Sovetskaya St", city: "Brest", state: "Brestskaya oblast", zip: "224005", area: "33", dial: "375" },
+          { street: "Sovetskaya St", city: "Gomel", state: "Gomelskaya oblast", zip: "246050", area: "29", dial: "375" }
+        ],
+        localDigits: (r) => `${r(200, 999)}${r(1000, 9999)}`
+      },
+      kz: {
+        houseAfter: true,
+        note: "Казахстан: индекс 6 цифр. Код оператора (701/702/777) вводится в левое окно телефона, 7 цифр номера — в правое.",
+        presets: [
+          { street: "Abay Ave", city: "Almaty", state: "Almaty", zip: "050000", area: "701", dial: "7" },
+          { street: "Dostyk Ave", city: "Almaty", state: "Almaty", zip: "050010", area: "777", dial: "7" },
+          { street: "Mangilik El Ave", city: "Astana", state: "Astana", zip: "010000", area: "702", dial: "7" },
+          { street: "Tauke Khan Ave", city: "Shymkent", state: "Shymkent", zip: "160000", area: "705", dial: "7" }
+        ],
+        localDigits: (r) => `${r(200, 999)}${r(1000, 9999)}`
+      },
+      tr: {
+        houseAfter: true,
+        note: "Турция: почтовый индекс 5 цифр. В поле телефона укажите 3 цифры кода (532/533/505) слева и 7 цифр справа.",
+        presets: [
+          { street: "Bagdat Cad", city: "Istanbul", state: "Istanbul", zip: "34728", area: "532" },
+          { street: "Istiklal Cad", city: "Istanbul", state: "Istanbul", zip: "34435", area: "533" },
+          { street: "Ataturk Blv", city: "Ankara", state: "Ankara", zip: "06680", area: "505" },
+          { street: "Kibris Sehitleri Cad", city: "Izmir", state: "Izmir", zip: "35220", area: "542" }
+        ],
+        localDigits: (r) => `${r(200, 999)}${r(1000, 9999)}`
+      },
+      in: {
+        houseAfter: false,
+        note: "Индия: PIN-индекс состоит из 6 цифр, мобильный номер — 10 цифр без кода +91.",
+        presets: [
+          { street: "MG Road", city: "Bengaluru", state: "Karnataka", zip: "560001", area: "98" },
+          { street: "Linking Road", city: "Mumbai", state: "Maharashtra", zip: "400050", area: "98" },
+          { street: "Connaught Place", city: "New Delhi", state: "Delhi", zip: "110001", area: "99" }
+        ],
+        localDigits: (r) => `${r(10000000, 99999999)}`
+      },
+      ua: {
+        houseAfter: true,
+        note: "Украина: индекс 5 цифр, код оператора (067/093/095) и 7 цифр номера вводятся без +38.",
+        presets: [
+          { street: "Khreshchatyk St", city: "Kyiv", state: "Kyiv", zip: "01001", area: "067" },
+          { street: "Svobody Ave", city: "Lviv", state: "Lviv Oblast", zip: "79000", area: "093" },
+          { street: "Deribasovskaya St", city: "Odesa", state: "Odesa Oblast", zip: "65026", area: "095" }
+        ],
+        localDigits: (r) => `${r(200, 999)}${r(1000, 9999)}`
+      },
+      ng: {
+        houseAfter: false,
+        note: "Нигерия: индекс 6 цифр. Один из регионов с наиболее доступными ценами на внутренние подписки App Store.",
+        presets: [
+          { street: "Adeola Odeku St", city: "Lagos", state: "Lagos", zip: "101241", area: "0803" },
+          { street: "Admiralty Way", city: "Lagos", state: "Lagos", zip: "105102", area: "0809" },
+          { street: "Aminu Kano Cres", city: "Abuja", state: "FCT", zip: "900288", area: "0802" }
+        ],
+        localDigits: (r) => `${r(200, 999)}${r(1000, 9999)}`
+      },
+      ar: {
+        houseAfter: true,
+        note: "Аргентина: индекс 4 цифры (без буквенного префикса). Телефон заполняется только цифрами.",
+        presets: [
+          { street: "Av Corrientes", city: "Buenos Aires", state: "Buenos Aires", zip: "1043", area: "11" },
+          { street: "Av Santa Fe", city: "Buenos Aires", state: "Buenos Aires", zip: "1425", area: "11" },
+          { street: "Av Colon", city: "Cordoba", state: "Cordoba", zip: "5000", area: "351" }
+        ],
+        localDigits: (r) => `${r(4000, 9999)}${r(1000, 9999)}`
+      },
+      gb: {
+        houseAfter: false,
+        note: "Великобритания: британский Postcode обязательно вводится с пробелом посередине (например, NW1 6XE).",
+        presets: [
+          { street: "Baker Street", city: "London", state: "Greater London", zip: "NW1 6XE", area: "077" },
+          { street: "Oxford Street", city: "London", state: "Greater London", zip: "W1D 1BS", area: "079" },
+          { street: "Deansgate", city: "Manchester", state: "Greater Manchester", zip: "M3 4LQ", area: "078" }
+        ],
+        localDigits: (r) => `${r(10000000, 99999999)}`
+      },
+      de: {
+        houseAfter: true,
+        note: "Германия: индекс состоит из 5 цифр, номер дома указывается после названия улицы.",
+        presets: [
+          { street: "Friedrichstrasse", city: "Berlin", state: "Berlin", zip: "10117", area: "0151" },
+          { street: "Alexanderplatz", city: "Berlin", state: "Berlin", zip: "10178", area: "0176" },
+          { street: "Kaufingerstrasse", city: "Munich", state: "Bayern", zip: "80331", area: "0171" }
+        ],
+        localDigits: (r) => `${r(2000000, 9999999)}`
+      },
+      pl: {
+        houseAfter: true,
+        note: "Польша: почтовый индекс вводится строго через дефис в формате XX-XXX.",
+        presets: [
+          { street: "Marszalkowska", city: "Warszawa", state: "Mazowieckie", zip: "00-102", area: "501" },
+          { street: "Nowy Swiat", city: "Warszawa", state: "Mazowieckie", zip: "00-029", area: "601" },
+          { street: "Florianska", city: "Krakow", state: "Malopolskie", zip: "31-019", area: "502" }
+        ],
+        localDigits: (r) => `${r(200, 999)}${r(100, 999)}`
+      },
+      ae: {
+        houseAfter: false,
+        note: "ОАЭ: в Эмиратах не используются почтовые индексы — если поле Postcode присутствует, укажите 00000.",
+        presets: [
+          { street: "Sheikh Zayed Rd", city: "Dubai", state: "Dubai", zip: "00000", area: "050" },
+          { street: "Jumeirah Beach Rd", city: "Dubai", state: "Dubai", zip: "00000", area: "055" },
+          { street: "Corniche Rd", city: "Abu Dhabi", state: "Abu Dhabi", zip: "00000", area: "052" }
+        ],
+        localDigits: (r) => `${r(200, 999)}${r(1000, 9999)}`
+      }
+    };
+
+    const FIRST_NAMES = ["Alex", "Daniel", "Maxim", "Mark", "Ivan", "David", "Lucas", "Artem"];
+    const LAST_NAMES = ["Smith", "Miller", "Wilson", "Brown", "Taylor", "Clark", "Adams", "Moore"];
+
+    function toggleTheme() {
+      const root = document.documentElement;
+      const current = root.getAttribute("data-theme");
+      const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const isDark = current ? current === "dark" : systemDark;
+      root.setAttribute("data-theme", isDark ? "light" : "dark");
+    }
+
+    function setMobileTab(tab) {
+      const isGen = tab === "gen";
+      document.getElementById("segGen").classList.toggle("active", isGen);
+      document.getElementById("segGuide").classList.toggle("active", !isGen);
+      document.getElementById("colGen").classList.toggle("hidden-mobile", !isGen);
+      document.getElementById("colGuide").classList.toggle("active-mobile", !isGen);
+    }
+
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function pick(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function copyField(val, row, btn) {
+      const done = () => {
+        if (row._copyTimer) clearTimeout(row._copyTimer);
+        row.classList.add("copied");
+        btn.textContent = "Скопировано";
+        row._copyTimer = setTimeout(() => {
+          row.classList.remove("copied");
+          btn.textContent = "Копировать";
+        }, 1300);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).then(done).catch(() => fallbackCopy(val, done));
+      } else {
+        fallbackCopy(val, done);
+      }
+    }
+
+    function fallbackCopy(val, cb) {
+      const ta = document.createElement("textarea");
+      ta.value = val;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-9999px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, val.length);
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      cb();
+    }
+
+    function generateData() {
+      const code = document.getElementById("countrySelect").value;
+      const country = COUNTRIES[code];
+      const preset = pick(country.presets);
+      const house = randInt(10, 145);
+      const apt = randInt(1, 88);
+      const localNum = country.localDigits(randInt);
+      const streetFull = country.houseAfter ? `${preset.street} ${house}` : `${house} ${preset.street}`;
+      const mergedPhone = preset.dial ? `${preset.dial}${preset.area}${localNum}` : `${preset.area}${localNum}`;
+
+      const fields = [
+        { label: "Имя (First Name) — если запрашивается", value: pick(FIRST_NAMES), copyable: true },
+        { label: "Фамилия (Last Name) — если запрашивается", value: pick(LAST_NAMES), copyable: true },
+        { label: "Адрес / Улица (Street)", value: streetFull, copyable: true },
+        { label: "Квартира / Строка 2 (необязательно)", value: `Apt ${apt}`, copyable: true },
+        { label: "Город (City)", value: preset.city, copyable: true },
+        { label: "Штат / Область (State / County)", value: preset.state, copyable: false, badge: "Выбрать в списке" },
+        { label: "Почтовый индекс (Postcode / ZIP)", value: preset.zip, copyable: true },
+        { label: "Код телефона (левое окно, если их два)", value: preset.area, copyable: true },
+        { label: "Номер телефона (правое окно, без кода)", value: localNum, copyable: true },
+        { label: "Телефон слитно (если одно окно)", value: mergedPhone, copyable: true }
+      ];
+
+      const container = document.getElementById("fieldsContainer");
+      container.innerHTML = "";
+      fields.forEach((f) => {
+        const row = document.createElement("div");
+        row.className = f.copyable ? "field-row copyable" : "field-row";
+
+        const meta = document.createElement("div");
+        meta.className = "field-meta";
+
+        const title = document.createElement("div");
+        title.className = "field-title";
+        title.textContent = f.label;
+
+        const val = document.createElement("div");
+        val.className = "field-val";
+        val.textContent = f.value;
+
+        meta.appendChild(title);
+        meta.appendChild(val);
+        row.appendChild(meta);
+
+        if (f.copyable) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "copy-action";
+          btn.textContent = "Копировать";
+          row.onclick = () => copyField(f.value, row, btn);
+          row.appendChild(btn);
+        } else {
+          const tag = document.createElement("span");
+          tag.className = "picker-tag";
+          tag.textContent = f.badge;
+          row.appendChild(tag);
+        }
+
+        container.appendChild(row);
+      });
+
+      document.getElementById("countryNote").textContent = country.note;
+    }
+
+    (function attachManifest() {
+      const manifest = {
+        name: "Регион App Store — Платёжные данные",
+        short_name: "Регион App Store",
+        start_url: ".",
+        display: "standalone",
+        background_color: "#f5f5f7",
+        theme_color: "#f5f5f7"
+      };
+      const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+      const link = document.createElement("link");
+      link.rel = "manifest";
+      link.href = URL.createObjectURL(blob);
+      document.head.appendChild(link);
+    })();
+
+    generateData();
+  </script>
+</body>
+</html>
